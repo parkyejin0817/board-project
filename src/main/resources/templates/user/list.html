@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>회원 목록</title>
+  <style>
+    :root{
+      --paper:#f7f8f5;
+      --ink:#253429; --muted:#59665c;
+      --accent:#6ea86e;  /* 허브 */
+      --border:#dde4d9; --card:#fff;
+    }
+    body{ font-family:'Malgun Gothic', system-ui, Arial; margin:0; background:var(--paper); color:var(--ink); }
+    .container{
+      max-width:1200px; margin:20px auto; background:var(--card); padding:30px;
+      border-radius:10px; border:1px solid var(--border); box-shadow:0 8px 22px rgba(0,0,0,.05);
+    }
+    h1{ margin:0; padding-bottom:10px; border-bottom:3px solid var(--accent); color:#2b452f; }
+    .btn-group{ margin:18px 0; }
+    .btn{
+      padding:8px 14px; border-radius:6px; text-decoration:none; color:#fff; display:inline-block;
+    }
+    .btn-add{ background:#6ea86e; }
+    .btn-add:hover{ filter:brightness(.95); }
+    .btn-view{ background:#4f7e67; }
+    .btn-view:hover{ filter:brightness(.95); }
+
+    table{
+      width:100%; border-collapse:collapse; margin-top:16px; background:#fff;
+      border:1px solid var(--border); border-radius:8px; overflow:hidden;
+    }
+    th, td{ padding:12px; border-bottom:1px solid #ecf0ea; }
+    th{
+      background: linear-gradient(90deg, rgba(110,168,110,.25), rgba(79,126,103,.2));
+      color:#254031; font-weight:700;
+    }
+    tr:nth-child(even){ background:#f4faf5; }
+    tr:hover{ background:#edf6ef; }
+
+    .btn-delete{ background:#9a6262; }
+    .btn-delete:hover{ filter:brightness(.95); }
+
+    .empty-message{
+      text-align:center; padding:36px; color:#59665c; background:#f3f9f4;
+      border:1px dashed #d6e6d8; border-radius:8px; margin-top:16px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1> 회원 목록 </h1>
+
+  <div class="btn-group">
+    <a href="/user/add" class="btn btn-add"> 회원 등록</a>
+    <a href="/post" class="btn btn-view"> 게시글 목록</a>
+  </div>
+
+  <table th:if="${!#lists.isEmpty(users)}">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>이름</th>
+      <th>이메일</th>
+      <th>작업</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+      <td th:text="${user.id}"></td>
+      <td th:text="${user.name}"></td>
+      <td th:text="${user.email}"></td>
+      <td>
+        <a th:href="@{/user/{id}(id=${user.id})}" class="btn btn-view">상세</a>
+        <a th:href="@{/post/author/{id}(id=${user.id})}" class="btn btn-view">게시글</a>
+        <a th:href="@{/user/delete/{id}(id=${user.id})}"
+           class="btn btn-delete"
+           onclick="return confirm('정말 삭제하시겠습니까?');">삭제</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div class="empty-message" th:if="${#lists.isEmpty(users)}">
+    등록된 회원이 없습니다. 회원을 등록해주세요!
+  </div>
+</div>
+</body>
+</html>

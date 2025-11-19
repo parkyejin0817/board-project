@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>게시글 작성</title>
+  <style>
+    :root{
+      --paper:#f7f5ef;
+      --ink:#2e3a2f;
+      --muted:#6b7a6d;
+      --accent:#6fbf7f;        /* 민트 잎 */
+      --accent-ink:#1f3a2a;
+      --card:#ffffff;
+      --border:#dfdccf;
+    }
+    body{
+      font-family: 'Malgun Gothic', system-ui, Arial, sans-serif;
+      margin:0; background:
+            radial-gradient(1200px 700px at 10% 0%, rgba(111,191,127,.08), transparent 60%),
+            linear-gradient(0deg, rgba(0,0,0,.02), rgba(0,0,0,.02)),
+            var(--paper);
+      color:var(--ink);
+    }
+    .container{
+      max-width:700px; margin:50px auto; background:var(--card);
+      padding:40px; border-radius:10px; border:1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+    }
+    h1{
+      margin:0 0 24px; color:var(--accent-ink);
+      border-bottom:3px solid var(--accent); padding-bottom:10px;
+    }
+    .form-group{ margin-bottom:18px; }
+    label{ display:block; margin:0 0 8px; font-weight:700; color:var(--muted); }
+    textarea, select{
+      width:100%; padding:12px; border:1px solid var(--border); border-radius:6px;
+      background:#faf9f4; color:var(--ink); font-size:14px; box-sizing:border-box;
+    }
+    textarea:focus, select:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(111,191,127,.15); }
+
+    .btn-group{ margin-top:24px; text-align:right; }
+    .btn{
+      padding:11px 20px; border:none; border-radius:6px; cursor:pointer; font-size:14px;
+      text-decoration:none; display:inline-block; transition:.15s ease-in-out;
+    }
+    .btn-submit{ background:var(--accent); color:#fff; }
+    .btn-submit:hover{ filter:brightness(.95); }
+    .btn-cancel{ background:#e6e3d7; color:#3c463c; }
+    .btn-cancel:hover{ filter:brightness(.96); }
+
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1> 게시글 작성 </h1>
+
+  <form action="/post/add" method="post">
+    <div class="form-group">
+      <label>작성자 *</label>
+      <select name="authorId" required>
+        <option value="">선택하세요</option>
+        <option th:each="user : ${users}"
+                th:value="${user.id}"
+                th:text="${user.name}"></option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>내용 *</label>
+      <textarea name="text" placeholder="내용을 입력하세요" required></textarea>
+    </div>
+
+    <div class="btn-group">
+      <a href="/post" class="btn btn-cancel">취소</a>
+      <button type="submit" class="btn btn-submit">작성</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

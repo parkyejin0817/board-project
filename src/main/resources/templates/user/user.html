@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>회원 정보</title>
+  <style>
+    :root{
+      --paper:#f6f6f2;
+      --ink:#273229; --muted:#5b685d;
+      --accent:#88b08a;  /* 세이지 */
+      --accent2:#c4cf97; /* 모스 */
+      --border:#dde0d6; --card:#fff;
+    }
+    body{ font-family:'Malgun Gothic', system-ui, Arial; margin:0; background:var(--paper); color:var(--ink); }
+    .container{
+      max-width:600px; margin:50px auto; background:var(--card); padding:40px;
+      border-radius:10px; border:1px solid var(--border); box-shadow:0 8px 22px rgba(0,0,0,.05);
+    }
+    h1{ margin:0 0 24px; padding-bottom:10px; border-bottom:3px solid var(--accent2); color:#2a3c2e; }
+    .form-group{ margin-bottom:18px; }
+    label{ display:block; margin-bottom:8px; font-weight:700; color:var(--muted); }
+    input[type="text"], input[type="email"]{
+      width:100%; padding:12px; border:1px solid var(--border); border-radius:6px; background:#fffdf9;
+    }
+    input[readonly]{ background:#f0efe9; color:#6a756a; }
+    input:focus:not([readonly]){ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(136,176,138,.18); }
+
+    .btn-group{ margin-top:24px; text-align:right; }
+    .btn{ padding:11px 20px; border:none; border-radius:6px; cursor:pointer; font-size:14px; }
+    .btn-submit{ background:#4f8a57; color:#fff; }
+    .btn-submit:hover{ filter:brightness(.95); }
+    .btn-cancel{ background:#e7e4d8; color:#3b463c; }
+    .btn-cancel:hover{ filter:brightness(.96); }
+
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1> 회원 정보 수정 </h1>
+
+  <form th:action="@{/user/{id}/update(id=${user.id})}" method="post">
+    <div class="form-group">
+      <label>ID</label>
+      <input type="text" th:value="${user.id}" readonly />
+    </div>
+
+    <div class="form-group">
+      <label>이름 *</label>
+      <input type="text" name="name" th:value="${user.name}" required />
+    </div>
+
+    <div class="form-group">
+      <label>이메일 *</label>
+      <input type="email" name="email" th:value="${user.email}" required />
+    </div>
+
+    <div class="btn-group">
+      <a href="/user" class="btn btn-cancel">목록</a>
+      <button type="submit" class="btn btn-submit">수정</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

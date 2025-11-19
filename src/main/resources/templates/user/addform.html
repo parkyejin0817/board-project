@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>회원 등록</title>
+  <style>
+    :root{
+      --paper:#faf9f5;
+      --ink:#2c3a2d; --muted:#6b756b;
+      --accent:#8fd37e;  /* 새싹 */
+      --border:#e1ddcf; --card:#fff;
+    }
+    body{ font-family:'Malgun Gothic', system-ui, Arial; margin:0; background:var(--paper); color:var(--ink); }
+    .container{
+      max-width:600px; margin:50px auto; background:var(--card); padding:40px;
+      border-radius:10px; border:1px solid var(--border); box-shadow:0 8px 22px rgba(0,0,0,.05);
+    }
+    h1{ margin:0 0 24px; border-bottom:3px solid var(--accent); padding-bottom:10px; color:#2c452f; }
+    .form-group{ margin-bottom:18px; }
+    label{ display:block; margin-bottom:8px; font-weight:700; color:var(--muted); }
+    input[type="text"], input[type="email"]{
+      width:100%; padding:12px; border:1px solid var(--border); border-radius:6px; background:#fffdf7; box-sizing:border-box;
+    }
+    input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(143,211,126,.18); }
+    .btn-group{ margin-top:24px; text-align:right; }
+    .btn{ padding:11px 20px; border:none; border-radius:6px; cursor:pointer; font-size:14px; }
+    .btn-submit{ background:var(--accent); color:#fff; }
+    .btn-submit:hover{ filter:brightness(.95); }
+    .btn-cancel{ background:#ebe6d7; color:#3b463c; }
+    .btn-cancel:hover{ filter:brightness(.96); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1> 회원 등록 </h1>
+
+  <form action="/user/add" method="post">
+    <div class="form-group">
+      <label>이름 *</label>
+      <input type="text" name="name" placeholder="이름을 입력하세요." required />
+    </div>
+
+    <div class="form-group">
+      <label>이메일 *</label>
+      <input type="email" name="email" placeholder="email@example.com" required />
+    </div>
+
+    <div class="btn-group">
+      <a href="/user" class="btn btn-cancel">취소</a>
+      <button type="submit" class="btn btn-submit">등록</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

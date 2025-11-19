@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>게시글 수정</title>
+  <style>
+    :root{
+      --paper:#f5f3ee;
+      --ink:#243126;
+      --muted:#5c6a5e;
+      --accent:#5c8f66;    /* 숲 그린 */
+      --accent2:#b7c27a;   /* 황녹 */
+      --border:#dcd7c9; --card:#fff;
+    }
+    body{ font-family:'Malgun Gothic', system-ui, Arial; margin:0; background:var(--paper); color:var(--ink); }
+    .container{
+      max-width:700px; margin:50px auto; background:var(--card); padding:40px;
+      border-radius:10px; border:1px solid var(--border); box-shadow:0 8px 22px rgba(0,0,0,.05);
+    }
+    h1{ margin:0 0 24px; border-bottom:3px solid var(--accent2); padding-bottom:10px; color:#2d3a2d; }
+    .form-group{ margin-bottom:18px; }
+    label{ display:block; margin-bottom:8px; font-weight:700; color:var(--muted); }
+    input[type="text"], textarea{
+      width:100%; padding:12px; border:1px solid var(--border); border-radius:6px; background:#faf9f5; box-sizing:border-box;
+    }
+    input[readonly]{ background:#f0eee6; color:#5c6a5e; }
+    textarea{ min-height:200px; resize:vertical; }
+    textarea:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(92,143,102,.15); }
+
+    .btn-group{ margin-top:24px; text-align:right; }
+    .btn{ padding:11px 20px; border:none; border-radius:6px; cursor:pointer; font-size:14px; }
+    .btn-submit{ background:#d99a3a; color:#fff; } /* 주황빛 포인트 */
+    .btn-submit:hover{ filter:brightness(.95); }
+    .btn-cancel{ background:#e7e2d3; color:#3b463c; }
+    .btn-cancel:hover{ filter:brightness(.96); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1> 게시글 수정 </h1>
+
+  <form th:action="@{/post/{id}/update(id=${post.id})}" method="post">
+    <div class="form-group">
+      <label>ID</label>
+      <input type="text" th:value="${post.id}" readonly />
+    </div>
+
+    <div class="form-group">
+      <label>작성자</label>
+      <input type="text" th:value="${post.author.name}" readonly />
+    </div>
+
+    <div class="form-group">
+      <label>내용 *</label>
+      <textarea name="text" th:text="${post.text}" required></textarea>
+    </div>
+
+    <div class="btn-group">
+      <a href="/post" class="btn btn-cancel">목록</a>
+      <button type="submit" class="btn btn-submit">수정</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>
